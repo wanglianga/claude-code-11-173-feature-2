@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东卧室基层 · 增项许可对照</title>
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font:16px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;margin:0 auto;max-width:860px;padding:16px;color:#182536;background:#f4f7fa}
+  body{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  h1{font-size:1.25rem;margin:0 0 4px}
+  .sub{color:#465a71;font-size:.85rem;margin:0 0 12px}
+  button{font:inherit;padding:10px 14px;margin:4px 6px 4px 0;min-height:44px;min-width:44px;border:1px solid #56677d;border-radius:6px;background:#fff;color:#182536}
+  button:disabled{opacity:.45}
+  button.primary{background:#173e73;border-color:#173e73;color:#fff}
+  article{background:#fff;border:1px solid #a4b3c6;border-radius:8px;padding:12px;margin:10px 0}
+  article h2{font-size:1rem;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  article h2 .tag{font-size:.8rem;font-weight:400;color:#465a71}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
+  dt{color:#465a71}
+  dd{margin:0;overflow-wrap:anywhere}
+  .amount{font-weight:600;color:#173e73}
+  .pending{color:#8a4b00}
+  .ok{color:#12633a}
+  .bad{color:#9a1b1b}
+  .reserved{min-height:10.5em} /* 首份说明到达前后占位相同，避免版面跳动 */
+  #result{display:block;margin:10px 0;padding:10px 12px;border-left:4px solid #56677d;background:#fff;min-height:3.2em}
+  #result[data-tone=bad]{border-color:#9a1b1b}
+  #result[data-tone=ok]{border-color:#12633a}
+  #total{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:8px 0;padding:8px 12px;background:#e8eef6;border-radius:6px;font-variant-numeric:tabular-nums}
+  #total .t{white-space:nowrap}
+  @media (min-width:640px){#total{grid-template-columns:repeat(4,1fr)}}
+  .actions{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+  #work-status,#work-entries{margin:4px 0;padding-left:20px}
+  #work-status li,#work-entries li{padding:2px 0}
+  .reg h3{font-size:.95rem;margin:0 0 6px}
+  @media (min-width:700px){h1{font-size:1.6rem}article{padding:16px}}
+  @media (max-width:480px){body{padding:12px}dd{font-size:.95rem}}
+</style>
+<main id="app">
+  <h1>东卧室基层 · 增项许可对照</h1>
+  <p class=sub>原合同、量测说明与许可明细并排对照；探查单只准探查。</p>
+
+  <section id=compare aria-label=对照表>
+    <article id=contract>
+      <h2>① 原合同<span class=tag>只含表面作业</span></h2>
+      <dl>
+        <dt>范围</dt><dd>东卧室墙面 / 顶面表面作业（批腻、打磨、涂刷）</dd>
+        <dt>基层</dt><dd class=bad>不含：东卧室基层须另报（本增项范围）</dd>
+        <dt>单价</dt><dd>按原合同表面工序计价，与本次增项单价分开</dd>
+      </dl>
+    </article>
+
+    <article id=scope>
+      <h2>② 量测说明<span class=tag id=note-status>等待首份说明</span></h2>
+      <dl class=reserved>
+        <dt>工作面</dt><dd id=note-workface>—</dd>
+        <dt>首份量测</dt><dd id=note-first>—</dd>
+        <dt>补量</dt><dd id=note-supp>—</dd>
+        <dt>合计面积</dt><dd id=note-total>—</dd>
+      </dl>
+    </article>
+
+    <article id=permit>
+      <h2>③ 许可明细<span class=tag>仅准探查</span></h2>
+      <dl>
+        <dt>单价</dt><dd>200 元/平方米</dd>
+        <dt>授权上限</dt><dd class=amount>1,000 元</dd>
+        <dt>F1</dt><dd id=permit-f1 class=pending>待批准</dd>
+        <dt>F2</dt><dd id=permit-f2 class=pending>补量未到</dd>
+        <dt>核准面积</dt><dd id=permit-area>0 平方米</dd>
+        <dt>已核准金额</dt><dd id=permit-spent class=amount>0 元</dd>
+        <dt>上限余</dt><dd id=permit-remaining class=amount>1,000 元</dd>
+      </dl>
+    </article>
+  </section>
+
+  <p id=total aria-live=off><span class=t>合计面积 <var id=t-area>—</var></span><span class=t>核准面积 <var id=t-approved>0 平方米</var></span><span class=t>已核准金额 <var id=t-spent>0 元</var></span><span class=t>上限余 <var id=t-remaining>1,000 元</var></span></p>
+  <output id=result aria-live=polite>等待首份量测说明……</output>
+
+  <section class=actions aria-label=操作>
+    <button id=approve class=primary>批准 F1（2 平方米 / 400 元）</button>
+    <button id=more>收补量</button>
+    <button id=approve2>申请批准 F2 整段</button>
+    <button id=start>开修 F1</button>
+    <button id=start2>开修 F2</button>
+  </section>
+
+  <section class=reg aria-label=施工登记>
+    <h3>施工登记</h3>
+    <ul id=work-status></ul>
+    <ol id=work-entries aria-label=开工记录></ol>
+  </section>
+
+  <p class=sub style="margin-top:14px">本页为虚构演练：所有“批准 / 开修”只记在当前浏览器会话，不接真实门锁与后端。</p>
+</main>
+<script type="module" src="/app.js"></script>
+</html>
