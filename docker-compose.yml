@@ -1,0 +1,8 @@
+services:
+  handover-console:
+    build: .
+    image: handover-console:1.0.0
+    container_name: handover-console
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

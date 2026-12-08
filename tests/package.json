@@ -1,0 +1,13 @@
+{
+  "name": "handover-console-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "住宅区域交接台 Chromium 验证（Playwright）",
+  "scripts": {
+    "test": "node verify.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

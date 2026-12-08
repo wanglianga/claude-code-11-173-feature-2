@@ -1,0 +1,5 @@
+tests/node_modules
+tests/results
+fixture
+.git
+*.log
